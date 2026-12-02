@@ -6,10 +6,13 @@ setPause(reduced.matches); reduced.addEventListener('change',e=>setPause(e.match
 win.addEventListener('pointerenter',()=>hovered=true); win.addEventListener('pointerleave',()=>hovered=false);
 win.addEventListener('focusin',()=>focusWithin=true); win.addEventListener('focusout',()=>focusWithin=false);
 for(const event of ['pointerdown','touchstart','wheel','keydown'])win.addEventListener(event,()=>setPause(true),{passive:true});
-function move(by){setPause(true);win.scrollBy({left:by,behavior:reduced.matches?'instant':'smooth'});}
-document.getElementById('tech-prev').addEventListener('click',()=>move(-Math.max(160,win.clientWidth*.55)));
-document.getElementById('tech-next').addEventListener('click',()=>move(Math.max(160,win.clientWidth*.55)));
-// The native horizontal scrollbar, swipe, keyboard and arrows all remain usable.
+const category=document.getElementById('tech-category');
+category.addEventListener('change',()=>{if(category.value==='')return;setPause(true);const group=tech.querySelectorAll('.tech-group')[Number(category.value)];if(group)win.scrollTo({left:win.scrollLeft+group.getBoundingClientRect().left-win.getBoundingClientRect().left,behavior:reduced.matches?'instant':'smooth'});});
+let drag=null;const track=tech.querySelector('.tech-track');
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;setPause(true);drag={id:e.pointerId,x:e.clientX,left:win.scrollLeft};track.setPointerCapture(e.pointerId);win.classList.add('is-dragging');e.preventDefault();});
+track.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)win.scrollLeft=drag.left+drag.x-e.clientX;});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(event,e=>{if(drag&&e.pointerId===drag.id){drag=null;win.classList.remove('is-dragging');}});
+track.addEventListener('dragstart',e=>e.preventDefault());
 function tick(now){const dt=last?Math.min(50,now-last):0;last=now;
   if(!paused&&!hovered&&!focusWithin&&!document.hidden){const max=Math.max(0,win.scrollWidth-win.clientWidth);position=Math.min(max,Math.max(0,position+direction*dt*.035));win.scrollLeft=position;if(position>=max)direction=-1;else if(position<=0)direction=1;}
   requestAnimationFrame(tick);
