@@ -139,7 +139,7 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:900px){.journey-section .experience{padding-top:0}.journey-section .chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-section .chapter-list button{min-height:44px}}
 @media(max-width:560px){.journey-section .atlas-tools button{min-height:44px}.journey-section .atlas-head{min-height:44px}.journey-section .experience h3{font-size:27px}}
 
-.journey-section #journey-projects-link{align-self:center;color:var(--gold);font-size:13px;text-underline-offset:4px;margin-left:4px}.journey-section #journey-projects-link[hidden]{display:none!important}
+
 
 /* Journey copy: one paragraph per stop. */
 .journey-section .experience #body{margin-bottom:22px;line-height:1.7;color:var(--paper)}
@@ -173,5 +173,21 @@ button,input,select,textarea{font-family:inherit}
 @media(min-width:651px){.wing-intro h1{font-size:clamp(36px,4.3vw,90px)}}
 
 
-/* Compact technology groups and journey arrows */
-.tech-controls select,.tech-controls button{font:inherit;font-size:12px;min-height:36px;padding:5px 10px;background:var(--ink);color:var(--paper);border:1px solid var(--rule)}.tech-window{cursor:grab;scrollbar-width:thin}.tech-window.is-dragging{cursor:grabbing;user-select:none}.tech-track .tech-groups{gap:24px;padding:0 4px}.tech-track li.tech-group{min-width:0;gap:14px;padding-right:24px;border-right:1px solid var(--rule)}.tech-track li.tech-group:last-child{border:0;padding-right:0}.tech-group-name{font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--gold)}.tech-track .tech-group ul{gap:18px;padding:0}.tech-track li.tech-item{min-width:0;gap:7px;font-size:14px}.tech-item img{width:22px;height:22px;pointer-events:none;flex-shrink:0}.journey-section .atlas-head,.journey-section .atlas-head:has(#expedition-start[hidden]){justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.journey-arrows{display:flex;gap:7px}.journey-arrows button{width:44px;height:44px;font-size:21px;color:var(--gold)}.journey-arrows button:disabled{opacity:.3}.journey-arrows button:hover:not(:disabled){background:var(--gold);color:var(--ink)}.chapter-controls:not(:has(>a:not([hidden]))){display:none}@media(max-width:600px){.tech-head{flex-wrap:wrap}.tech-controls{flex-wrap:wrap}.tech-track .tech-group ul{gap:15px}.tech-track li.tech-item{font-size:13px}}
+
+/* Local preview: simple tool strip, original chapter controls. */
+.tech-controls button{font-size:12px;min-height:34px;min-width:56px;padding:5px 12px;color:var(--muted)}
+.tech-window{cursor:grab;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;padding-bottom:9px}
+.tech-window.is-dragging{cursor:grabbing;user-select:none}
+.tech-window::-webkit-scrollbar-button{display:none;width:0;height:0}
+.tech-track .tech-items{display:flex;align-items:center;gap:24px;margin:0;padding:0 3px;list-style:none}
+.tech-track li.tech-item{flex:none;min-width:0;gap:7px;font-size:14px;white-space:nowrap}
+.tech-track .tech-item img{width:22px;height:22px;flex:none;pointer-events:none}
+.tech-track .tech-item img[hidden]{display:none!important}
+.journey-section .atlas-head,.journey-section .atlas-head:has(#expedition-start[hidden]){justify-content:flex-end}
+.journey-section .chapter-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.journey-section .chapter-controls button{min-height:40px;padding:7px 14px}
+.journey-section .chapter-controls button:disabled{opacity:.36;cursor:default}
+@media(max-width:600px){.tech-track .tech-items{gap:19px}.tech-track li.tech-item{font-size:13px}.tech-controls button,.journey-section .chapter-controls button{min-height:44px}}
+
+/* Hide empty map status without suppressing live travel or error messages. */
+.journey-section #expedition-status:empty{display:none;min-height:0;margin:0}
