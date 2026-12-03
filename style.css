@@ -116,8 +116,8 @@ button,input,select,textarea{font-family:inherit}
 .map-lettering .north{transform:translate(-50%,-100%);letter-spacing:0;color:#e3d2ae;font-size:.8em;font-weight:500}
 @media(max-width:1000px){.wing-art{width:55%;height:65%;right:-2%}}
 @media(max-width:650px){.wing-art{width:83%;height:38%;right:0;top:0;opacity:.32}}
-@media(min-width:901px) and (max-width:1150px){.map-lettering span:nth-child(2){left:43%!important}}
-@media(max-width:560px){.map-lettering{font-size:clamp(8px,2.6cqw,10px);letter-spacing:.015em}.map-lettering span{-webkit-text-stroke:1.5px #162422}.map-lettering span:nth-child(2){left:42%!important}.map-lettering span:nth-child(3){left:64%!important;top:99%!important;--angle:0deg!important}}
+@media(min-width:901px) and (max-width:1150px){}
+@media(max-width:560px){.map-lettering{font-size:clamp(8px,2.6cqw,10px);letter-spacing:.015em}.map-lettering span{-webkit-text-stroke:1.5px #162422}.map-lettering span:nth-child(3){left:64%!important;top:99%!important;--angle:-8deg!important}}
 
 /* Journey refinement: stable map and reading layout; animation is opt-in. */
 .journey-section .journey-layout{align-items:start}
@@ -191,3 +191,19 @@ button,input,select,textarea{font-family:inherit}
 
 /* Hide empty map status without suppressing live travel or error messages. */
 .journey-section #expedition-status:empty{display:none;min-height:0;margin:0}
+
+/* Horizontal valley label in the clearing below the main river bend. */
+.map-lettering .central-valley{--angle:-8deg!important;left:40%!important;top:54%!important}
+@media(max-width:560px){.map-lettering .central-valley{left:37%!important;top:54%!important}}
+
+/* Balanced seven-chapter selector and bottom navigation. */
+.journey-section .chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(44px,auto);gap:6px 12px;margin:18px 0 0;padding:12px 0 0;align-items:stretch}
+.journey-section .chapter-list button{display:flex;align-items:center;min-width:0;min-height:44px;padding:9px 12px;border:0;border-left:2px solid transparent;text-align:left;line-height:1.35;font-size:13px;overflow-wrap:anywhere}
+.journey-section .chapter-list button[aria-pressed=true]{padding:9px 12px;border-left-color:var(--gold);background:#d4b98b0d}
+.journey-section .chapter-list button:last-child{grid-column:1/-1}
+.journey-section .experience .chapter-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.journey-section .chapter-controls button{width:100%;min-height:44px;margin:0;padding:8px 12px;text-align:center}
+@media(max-width:600px){.journey-section .chapter-list{gap:4px 8px}.journey-section .chapter-list button{padding:8px 9px;font-size:12px}.journey-section .chapter-list button[aria-pressed=true]{padding:8px 9px}.journey-section .experience .chapter-controls{gap:8px;margin-top:12px}}
+
+/* Desktop: align Explore in 3D with the chapter heading; lower the entire map. */
+@media(min-width:901px){.journey-section .atlas{margin-top:calc(48px + (12px * 1.6 - 40px)/2)}.journey-section .atlas-head{align-items:center;min-height:40px}.journey-section .atlas-tools button{min-height:40px}}
