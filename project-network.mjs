@@ -35,7 +35,7 @@ export const projectTechnologyEvidence={
  evidencesearch:['python','fastapi','react'],
  transitpulse:['python','fastapi','react','typescript','postgres'],
  quantumoptlab:['python','qiskit','aer'],
- 'simshift-q':['python','pytorch'],
+ 'simshift-q':['python','pytorch','react','typescript'],
  financialscenarios:['python']
 };
 const projectEdges={
@@ -44,7 +44,7 @@ const projectEdges={
  evidencesearch:['retrieval','evaluation','frontend'],
  transitpulse:['data','frontend','systems'],
  quantumoptlab:['quantum','evaluation','frontend'],
- 'simshift-q':['quantum','forecast','evaluation'],
+ 'simshift-q':['quantum','forecast','evaluation','frontend'],
  financialscenarios:['finance','forecast','frontend']
 };
 const techEdges={
@@ -172,7 +172,7 @@ export function mountProjectNetwork({onShowNotes}={}){
   "evidencesearch": "I combined keyword and semantic retrieval to help find research papers even when the wording doesn't match. I measured ranking quality on a reserved internal SciFact configuration.",
   "transitpulse": "I collect WMATA vehicle snapshots and make them explorable in a React map with a FastAPI backend. Recorded positions include their capture context; they aren't presented as live movement.",
   "quantumoptlab": "I used Qiskit simulations to ask whether deeper QAOA circuits are worth their extra cost when noise is involved. On held-out graphs, the learned depth selector did not outperform a simpler gate-budget rule.",
-  "simshift-q": "I studied whether forecasts of simulated quantum-network deliveries hold up when network conditions change. I evaluated whole simulation runs and treated the small error improvement cautiously.",
+  "simshift-q": "I studied whether forecasts of simulated quantum-network deliveries hold up when conditions change. The frozen guarded forecast reduced primary topology-shift MAE by 9.89% versus persistence; all 16 outputs reproduced in a clean Windows CPU environment.",
   "financialscenarios": "I built a research interface for generating possible market outcomes under different economic assumptions. The charts explore uncertainty and downside risk, not verified future prices."
 };
  const linkButtons=(neighbors)=>neighbors.map(x=>`<button data-project-node="${e(x.id)}" type="button">${e(x.short)}</button>`).join('');

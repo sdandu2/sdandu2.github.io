@@ -41,11 +41,11 @@ export const insights = {
   },
   'simshift-q': {
     question: 'Will a model that forecasts simulated entangled-pair deliveries still work when network conditions change?',
-    built: 'I evaluated a two-stage forecaster against direct baselines using simulated quantum-network runs.',
-    choice: 'I treated complete simulation runs as the evaluation units because heavily overlapping windows are not independent examples.',
-    evidence: 'Across 300 archived runs, the two-stage MAE was approximately 0.936 versus 0.956 for a direct approach. The paired uncertainty included zero improvement.',
-    limitation: 'Simulated network conditions, not measurements from a physical quantum network; the numerical difference does not prove superiority.',
-    proof: null
+    built: 'I trained matched temporal transformers on simulated entanglement deliveries and froze the guarded forecast before independent confirmation.',
+    choice: 'I separated development from confirmation and compared paired errors across matched physical settings rather than treating overlapping windows as independent samples.',
+    evidence: 'After 768 development simulations, 1,248 independent confirmation simulations yielded a primary topology-shift MAE reduction of 9.89% versus persistence, with 19 of 20 matched settings improved. All 16 frozen outputs matched in a new Windows CPU environment.',
+    limitation: 'The results are for simulated static routes, not physical quantum networks. From-scratch generation and training and cross-platform inference are not verified.',
+    proof: 'assets/gallery/simshift-q/research-lab-preview.png'
   }
 };
 

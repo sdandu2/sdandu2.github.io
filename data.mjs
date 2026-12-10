@@ -124,15 +124,17 @@ export const projects = [
     "id": "simshift-q",
     "name": "SimShift-Q",
     "kind": "QUANTUM NETWORKS / FORECAST ROBUSTNESS",
-    "description": "I wanted to find out what happens when a forecasting model learns from one simulated quantum network and then encounters different network conditions. In SimShift-Q, I used simulated entangled-pair deliveries to train and evaluate sequence forecasts, asking how many pairs would successfully reach their destinations. An important part of the evaluation was treating entire simulation runs as the test units instead of counting overlapping windows as independent evidence. I evaluated both approaches using 300 previously recorded simulation runs to see how accurately they could predict the number of successfully delivered entangled pairs. The two-stage model achieved an average prediction error of approximately 0.936, compared with 0.956 for the simpler, direct forecasting approach. Although the two-stage model performed slightly better, the difference was small enough that I couldn't confidently say the improvement wasn't due to chance. What I found particularly interesting was how changing network conditions could affect a model's predictions, and how important it is to test whether a model can maintain its performance when the environment differs from what it was trained on.",
+    "description": "I studied whether forecasts of simulated entangled-pair deliveries hold up when quantum network conditions change. I compared matched temporal transformers and simpler baselines using SeQUeNCe simulations. After 768 development simulations, I tested the frozen methods on 1,248 independent confirmation simulations. On the primary topology-shift test, the guarded adjacency-free forecast reduced active-bin MAE by 9.89% versus persistence, improving 19 of 20 matched physical settings. I also reproduced all 16 evaluation outputs in a fresh Windows CPU environment using the public artifacts. The interactive lab replays these archived results rather than running new quantum simulations.",
     "roles": [
       "Python",
       "PyTorch",
-      "Simulation",
-      "Forecasting"
+      "SeQUeNCe",
+      "Transformers",
+      "React",
+      "TypeScript"
     ],
-    "result": "300",
-    "resultLabel": "Archived Simulated Network Runs",
+    "result": "9.89%",
+    "resultLabel": "Lower MAE vs Persistence · 1,248 Confirmation Runs",
     "repo": "https://github.com/sdandu2/SimShift-Q",
     "image": "assets/simshift-cinematic.webp",
     "imageLabel": "Concept illustration of network forecasting · not an experiment output",
@@ -140,7 +142,9 @@ export const projects = [
     "disciplines": [
       "Quantum",
       "Applied ML"
-    ]
+    ],
+    "proofImage": "assets/gallery/simshift-q/research-lab-preview.png",
+    "proofLabel": "Recorded SimShift-Q research lab homepage preview"
   },
   {
     "id": "financialscenarios",
